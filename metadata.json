@@ -1,0 +1,5 @@
+{
+  "name": "Arch Portfolio Dashboard",
+  "description": "A high-performance, aesthetically pleasing portfolio dashboard styled after Arch Linux ricing (Hyprland/Waybar). Features a glassmorphism design, terminal-inspired interactions, and a tiling window manager layout.",
+  "requestFramePermissions": []
+}

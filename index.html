@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arch Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              background: "var(--background)", 
+              surface: "var(--surface)", 
+              overlay: "var(--overlay)", 
+              muted: "var(--muted)", 
+              text: "var(--text)", 
+              subtext: "var(--subtext)", 
+              love: "var(--love)", 
+              gold: "var(--gold)", 
+              rose: "var(--rose)", 
+              pine: "var(--pine)", 
+              foam: "var(--foam)", 
+              iris: "var(--iris)", 
+              highlight: "var(--highlight)", 
+              border: "var(--border)",
+            },
+            fontFamily: {
+              sans: ['"Space Grotesk"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            animation: {
+              "blink": "blink 1s step-end infinite",
+              "scanline": "scanline 8s linear infinite",
+            },
+            keyframes: {
+              blink: {
+                "0%, 100%": { opacity: "1" },
+                "50%": { opacity: "0" },
+              },
+              scanline: {
+                "0%": { transform: "translateY(-100%)" },
+                "100%": { transform: "translateY(100%)" }
+              }
+            }
+          },
+        },
+      };
+    </script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Light Mode (Catppuccin Latte) */
+        --background: #eff1f5;
+        --surface: #e6e9ef;
+        --overlay: #bcc0cc;
+        --muted: #acb0be;
+        --text: #4c4f69;
+        --subtext: #6c6f85;
+        --love: #d20f39;
+        --gold: #df8e1d;
+        --rose: #ea76cb;
+        --pine: #40a02b;
+        --foam: #04a5e5;
+        --iris: #8839ef;
+        --highlight: #1e66f5;
+        --border: rgba(0,0,0,0.1);
+        
+        /* Glass / Opacity Variables */
+        --window-opacity: 0.7;
+        --window-blur: 12px;
+        --terminal-opacity: 0.85;
+      }
+
+      .dark {
+        /* Dark Mode (Catppuccin Mocha) */
+        --background: #1e1e2e;
+        --surface: #181825;
+        --overlay: #313244;
+        --muted: #45475a;
+        --text: #cdd6f4;
+        --subtext: #a6adc8;
+        --love: #f38ba8;
+        --gold: #f9e2af;
+        --rose: #f5c2e7;
+        --pine: #a6e3a1;
+        --foam: #94e2d5;
+        --iris: #cba6f7;
+        --highlight: #89b4fa;
+        --border: rgba(255,255,255,0.1);
+      }
+
+      /* No Glass / Solid Mode */
+      .no-glass {
+        --window-opacity: 1;
+        --window-blur: 0px;
+        --terminal-opacity: 1;
+      }
+
+      body {
+        background-color: var(--background);
+        color: var(--text);
+        overflow: hidden; /* App feels like a desktop OS */
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--muted);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--subtext);
+      }
+      
+      /* CRT/Scanline Effect Overlay */
+      .scanlines::before {
+        content: " ";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+        z-index: 50;
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+        opacity: 0.3;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "clsx": "https://esm.sh/clsx@^2.1.1",
+    "tailwind-merge": "https://esm.sh/tailwind-merge@^3.4.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
