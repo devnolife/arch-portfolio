@@ -99,7 +99,7 @@ export default function ContactPage() {
               <WindowFrame title="cat ~/.contact-info" icon={<Terminal className="w-4 h-4" />}>
                 <div className="space-y-1">
                   {CONTACT_INFO.map(({ icon: Icon, label, value, href }) => (
-                    <div key={label} className="group flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-overlay/30">
+                    <div key={label} className="group flex items-center gap-3 rounded-lg px-2 py-3 sm:py-2 transition-colors hover:bg-overlay/30 min-h-[2.75rem] active:bg-overlay/40">
                       <Icon className="w-4 h-4 text-muted shrink-0 group-hover:text-iris transition-colors" />
                       <div className="flex-1 min-w-0">
                         <div className="font-mono text-[10px] text-muted uppercase tracking-wider">{label}</div>
@@ -149,8 +149,8 @@ export default function ContactPage() {
               icon={<Terminal className="w-4 h-4" />}
               className="h-full"
             >
-              <div className="space-y-5 sm:space-y-6">
-                <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+              <div className="space-y-4 sm:space-y-5">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                   {/* Name */}
                   <div className="space-y-1.5">
                     <label className="flex items-center gap-1.5 font-mono text-xs sm:text-sm text-pine">
@@ -166,8 +166,8 @@ export default function ContactPage() {
                       placeholder="your_name"
                       disabled={status !== 'idle'}
                       className={cn(
-                        'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3',
-                        'font-mono text-xs sm:text-sm text-text placeholder:text-muted',
+                        'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3 min-h-[2.75rem]',
+                        'font-mono text-sm text-text placeholder:text-muted',
                         'outline-none focus:ring-2 focus:ring-iris/40 transition-all',
                         'disabled:opacity-50',
                       )}
@@ -189,8 +189,8 @@ export default function ContactPage() {
                       placeholder="you@domain.tld"
                       disabled={status !== 'idle'}
                       className={cn(
-                        'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3',
-                        'font-mono text-xs sm:text-sm text-text placeholder:text-muted',
+                        'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3 min-h-[2.75rem]',
+                        'font-mono text-sm text-text placeholder:text-muted',
                         'outline-none focus:ring-2 focus:ring-iris/40 transition-all',
                         'disabled:opacity-50',
                       )}
@@ -213,8 +213,8 @@ export default function ContactPage() {
                       disabled={status !== 'idle'}
                       className={cn(
                         'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3',
-                        'font-mono text-xs sm:text-sm text-text placeholder:text-muted',
-                        'outline-none focus:ring-2 focus:ring-iris/40 transition-all resize-y min-h-[160px]',
+                        'font-mono text-sm text-text placeholder:text-muted',
+                        'outline-none focus:ring-2 focus:ring-iris/40 transition-all resize-y min-h-[120px] sm:min-h-[160px]',
                         'disabled:opacity-50',
                       )}
                     />
@@ -237,7 +237,7 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       disabled={status === 'sending'}
-                      className="w-full sm:w-auto"
+                      className="w-full sm:w-auto min-h-[2.75rem]"
                     >
                       {status === 'sending' ? (
                         <>

@@ -234,7 +234,7 @@ export default function ProjectsPage() {
                   }}
                   placeholder="grep projects..."
                   className={cn(
-                    'w-full pl-9 pr-4 py-2 sm:py-2.5 rounded-lg',
+                    'w-full pl-9 pr-4 py-2.5 sm:py-2.5 rounded-lg min-h-[2.75rem]',
                     'border border-border bg-surface/50',
                     'font-mono text-xs sm:text-sm text-text placeholder:text-muted',
                     'outline-none focus:ring-2 focus:ring-highlight/40 focus:border-highlight/30 transition-all',
@@ -287,11 +287,11 @@ export default function ProjectsPage() {
 
             {/* ── Language Filter Tabs ── */}
             {!loading && !error && !selectedRepo && stats.languages.length > 0 && (
-              <div className="mb-4 flex flex-wrap gap-1.5">
+              <div className="mb-4 flex gap-1.5 overflow-x-auto pb-2 -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible sm:pb-0">
                 <button
                   onClick={() => setLangFilter(null)}
                   className={cn(
-                    'px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-xs transition-all duration-150 cursor-pointer',
+                    'px-2.5 py-1.5 sm:py-1 rounded-lg font-mono text-[10px] sm:text-xs transition-all duration-150 cursor-pointer whitespace-nowrap min-h-[2rem]',
                     !langFilter
                       ? 'bg-highlight/20 text-highlight'
                       : 'bg-overlay/30 text-muted hover:text-subtext hover:bg-overlay/50',
@@ -304,7 +304,7 @@ export default function ProjectsPage() {
                     key={lang}
                     onClick={() => setLangFilter(langFilter === lang ? null : lang)}
                     className={cn(
-                      'flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-xs transition-all duration-150 cursor-pointer',
+                      'flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-lg font-mono text-[10px] sm:text-xs transition-all duration-150 cursor-pointer whitespace-nowrap min-h-[2rem]',
                       langFilter === lang
                         ? 'bg-highlight/20 text-highlight'
                         : 'bg-overlay/30 text-muted hover:text-subtext hover:bg-overlay/50',

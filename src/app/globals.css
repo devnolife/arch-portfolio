@@ -82,6 +82,21 @@ body {
   color: var(--text);
   overflow: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Touch-friendly focus states ---------- */
+@media (hover: none) {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--highlight);
+    outline-offset: 2px;
+  }
 }
 
 /* ---------- Scrollbar ---------- */
@@ -102,6 +117,16 @@ body {
 *::-webkit-scrollbar-thumb {
   background-color: var(--muted);
   border-radius: 9999px;
+}
+
+/* Hide scrollbar on mobile — saves space, touch scroll is native */
+@media (max-width: 640px) {
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* ---------- CRT Scanlines ---------- */
@@ -208,5 +233,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .gradient-mesh::before {
     animation: none;
+  }
+}
+
+/* Lighter gradient mesh on mobile for performance */
+@media (max-width: 640px) {
+  .gradient-mesh::before {
+    opacity: 0.5;
+    animation-duration: 30s;
   }
 }

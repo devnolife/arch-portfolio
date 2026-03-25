@@ -50,18 +50,18 @@ export default async function Home() {
 
         <StaggerContainer>
           {/* ═══ TOP ROW ═══ */}
-          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12 lg:grid-cols-12">
             {/* Terminal / Neofetch — hero widget */}
-            <StaggerItem className="lg:col-span-7">
+            <StaggerItem className="md:col-span-7 lg:col-span-7">
               <TiltCard>
-                <WindowFrame title="devnolife@arch: ~" className="h-full min-h-[340px] sm:min-h-[380px]">
+                <WindowFrame title="devnolife@arch: ~" className="h-full min-h-[260px] sm:min-h-[340px] md:min-h-[380px]">
                   <InteractiveTerminal profile={profile} />
                 </WindowFrame>
               </TiltCard>
             </StaggerItem>
 
             {/* Right column: Projects + Socials/Spotify */}
-            <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-5">
+            <div className="flex flex-col gap-3 sm:gap-4 md:col-span-5 lg:col-span-5">
               <StaggerItem className="flex-1">
                 <TiltCard>
                   <WindowFrame title="~/projects/featured" className="h-full">
@@ -90,15 +90,15 @@ export default async function Home() {
           </div>
 
           {/* ═══ BOTTOM ROW ═══ */}
-          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
-            <StaggerItem className="lg:col-span-5">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12 lg:grid-cols-12">
+            <StaggerItem className="md:col-span-5 lg:col-span-5">
               <TiltCard>
                 <WindowFrame title="git stats --languages" className="h-full">
                   <GitHubCodingStats />
                 </WindowFrame>
               </TiltCard>
             </StaggerItem>
-            <StaggerItem className="lg:col-span-7">
+            <StaggerItem className="md:col-span-7 lg:col-span-7">
               <TiltCard>
                 <WindowFrame title="git log --graph" className="h-full min-h-[280px]">
                   <GitHubActivity />

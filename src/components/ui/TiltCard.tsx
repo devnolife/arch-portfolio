@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useCallback, useRef, type MouseEvent, type ReactNode } from 'react';
+import React, { useCallback, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
 interface TiltCardProps {
   children: ReactNode;
@@ -11,6 +12,7 @@ interface TiltCardProps {
 
 export function TiltCard({ children, className, maxDeg = 4, scale = 1.01 }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [pressed, setPressed] = useState(false);
 
   const onMouseMove = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
@@ -41,9 +43,12 @@ export function TiltCard({ children, className, maxDeg = 4, scale = 1.01 }: Tilt
   return (
     <div
       ref={ref}
-      className={className}
+      className={cn(className, pressed && 'scale-[0.98]')}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
+      onTouchStart={() => setPressed(true)}
+      onTouchEnd={() => setPressed(false)}
+      onTouchCancel={() => setPressed(false)}
       style={{
         transition: 'transform 300ms cubic-bezier(0.03,0.98,0.52,0.99)',
         transformStyle: 'preserve-3d',

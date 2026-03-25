@@ -71,7 +71,7 @@ function AnimatedRole() {
 
 function StatItem({ icon: Icon, label, value }: { icon: typeof GitBranch; label: string; value: number | string }) {
   return (
-    <div className="flex items-center gap-1.5 text-xs font-mono">
+    <div className="flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-mono">
       <Icon size={12} className="text-muted" />
       <span className="text-subtext">{label}:</span>
       <span className="text-highlight tabular-nums">{typeof value === 'number' ? value.toLocaleString() : value}</span>
@@ -110,7 +110,7 @@ export function HeroSection({ profile }: HeroProps) {
     >
       {/* Terminal command line */}
       <div className="px-3 sm:px-4 py-2 border-b border-border/50">
-        <span className="font-mono text-[10px] sm:text-xs text-muted">
+        <span className="font-mono text-[11px] sm:text-xs text-muted">
           {cmdText}
           {cmdText.length < terminalLine.length && (
             <span className="typing-cursor ml-0.5">&nbsp;</span>
@@ -121,13 +121,13 @@ export function HeroSection({ profile }: HeroProps) {
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 p-4 sm:p-6">
         {/* Avatar with glow ring */}
         <div className="relative shrink-0">
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-iris via-highlight to-pine opacity-40 blur-md animate-pulse-slow" />
+          <div className="absolute -inset-0.5 sm:-inset-1 rounded-full bg-gradient-to-tr from-iris via-highlight to-pine opacity-40 blur-md animate-pulse-slow" />
           <Image
             src={avatarUrl}
             alt={name}
-            width={80}
-            height={80}
-            className="relative rounded-full border-2 border-border ring-2 ring-highlight/20 w-16 h-16 sm:w-20 sm:h-20"
+            width={64}
+            height={64}
+            className="relative rounded-full border-2 border-border ring-2 ring-highlight/20 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20"
           />
           <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-pine border-2 border-base" />
         </div>
@@ -141,7 +141,7 @@ export function HeroSection({ profile }: HeroProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 sm:gap-x-4 gap-y-1.5">
             <StatItem icon={MapPin} label="loc" value={location} />
             <StatItem icon={BookOpen} label="repos" value={repos} />
             <StatItem icon={Users} label="followers" value={followers} />

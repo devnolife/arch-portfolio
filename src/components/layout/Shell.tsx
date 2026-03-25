@@ -171,7 +171,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <div className="dot-grid relative flex h-screen w-screen flex-col overflow-hidden bg-background">
 
       {/* ════════════════ TOP PANEL (WAYBAR) ════════════════ */}
-      <header className="relative z-40 px-3 pt-3 sm:px-4 sm:pt-4 md:px-6 md:pt-4">
+      <header className="relative z-40 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4 md:px-6 md:pt-4">
         <div className="mx-auto max-w-7xl relative">
         <div
           className={cn(
@@ -207,20 +207,20 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             {/* Mobile: hamburger + active workspace */}
             <div className="flex items-center gap-1.5 md:hidden">
               <button
-                className="flex items-center justify-center rounded-lg p-1.5 text-subtext transition-colors hover:bg-overlay/40 hover:text-text"
+                className="flex items-center justify-center rounded-lg p-2.5 sm:p-1.5 text-subtext transition-colors hover:bg-overlay/40 hover:text-text active:scale-95"
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label="Toggle menu"
               >
-                {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                {mobileOpen ? <X className="h-5 w-5 sm:h-4 sm:w-4" /> : <Menu className="h-5 w-5 sm:h-4 sm:w-4" />}
               </button>
-              <span className="flex items-center justify-center w-6 h-6 rounded-md bg-highlight text-background">
+              <span className="flex items-center justify-center w-7 h-7 sm:w-6 sm:h-6 rounded-md bg-highlight text-background">
                 {(() => {
                   const active = NAV_ITEMS.find((i) => i.href === pathname);
                   if (active) {
                     const Icon = active.icon;
-                    return <Icon className="h-3.5 w-3.5" />;
+                    return <Icon className="h-4 w-4 sm:h-3.5 sm:w-3.5" />;
                   }
-                  return <Terminal className="h-3.5 w-3.5" />;
+                  return <Terminal className="h-4 w-4 sm:h-3.5 sm:w-3.5" />;
                 })()}
               </span>
             </div>
@@ -228,8 +228,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
           {/* ── Center: Active window title ── */}
           <div className="flex items-center gap-1.5">
-            <Monitor className="h-3.5 w-3.5 text-subtext" />
-            <span className="font-mono text-xs text-subtext">
+            <Monitor className="hidden sm:block h-3.5 w-3.5 text-subtext" />
+            <span className="font-mono text-[11px] sm:text-xs text-subtext truncate max-w-[120px] sm:max-w-none">
               {(() => {
                 const activeItem = NAV_ITEMS.find((i) => i.href === pathname);
                 return activeItem ? `${activeItem.label} ~ devnolife` : 'devnolife';
@@ -256,16 +256,16 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               ref={trayButtonRef}
               onClick={() => setTrayOpen((v) => !v)}
               className={cn(
-                'flex items-center gap-1.5 sm:gap-2 rounded-lg px-2 py-1 text-[11px] text-subtext transition-all duration-200',
+                'flex items-center gap-1 sm:gap-2 rounded-lg px-2 py-2 sm:py-1 text-[11px] text-subtext transition-all duration-200 active:scale-95',
                 trayOpen ? 'bg-overlay/60 text-text' : 'hover:bg-overlay/30 hover:text-text'
               )}
             >
-              <Wifi className="h-3 w-3" />
-              <Volume2 className="h-3 w-3" />
-              <Battery className="h-3 w-3" />
+              <Wifi className="hidden sm:block h-3 w-3" />
+              <Volume2 className="hidden sm:block h-3 w-3" />
+              <Battery className="hidden sm:block h-3 w-3" />
               <span className="waybar-separator hidden sm:block" />
               <span className="flex items-center gap-1 font-mono font-semibold text-text">
-                <Clock className="h-3 w-3 text-subtext" />
+                <Clock className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-subtext" />
                 {clockTime}
               </span>
             </button>
@@ -282,7 +282,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
               className={cn(
-                'absolute right-0 top-full mt-2 w-72 rounded-xl border border-border p-4',
+                'absolute right-0 top-full mt-2 w-[calc(100vw-1.5rem)] sm:w-72 rounded-xl border border-border p-4',
                 'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
                 'shadow-xl shadow-black/20'
               )}
@@ -348,7 +348,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               className={cn(
                 'absolute left-0 right-0 top-full mt-2 rounded-xl border border-border p-2 md:hidden',
                 'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
-                'shadow-xl shadow-black/20'
+                'shadow-xl shadow-black/20',
+                'max-h-[calc(100vh-6rem)] overflow-y-auto'
               )}
             >
               {NAV_ITEMS.map((item) => {
@@ -359,7 +360,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      'flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-mono transition-all duration-200',
+                      'flex items-center gap-3 rounded-lg px-4 py-3.5 sm:py-3 text-sm font-mono transition-all duration-200 active:scale-[0.98]',
                       active
                         ? 'text-highlight bg-overlay/60'
                         : 'text-subtext hover:text-text hover:bg-overlay/30'
@@ -398,21 +399,21 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* ════════════════ BOTTOM STATUS BAR ════════════════ */}
-      <footer className="relative z-40 px-3 pb-2 sm:px-4 sm:pb-3 md:px-6 md:pb-3">
+      <footer className="relative z-40 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-3 md:px-6 md:pb-3">
         <div className="mx-auto max-w-7xl">
           <div className={cn(
-            'flex h-7 items-center justify-between rounded-lg border border-border/50 px-3',
+            'flex h-7 items-center justify-between rounded-lg border border-border/50 px-2 sm:px-3',
             'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
             'font-mono text-[10px] text-muted'
           )}>
             {/* Left: mode + branch */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="flex items-center gap-1">
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-pine" />
-                NORMAL
+                <span className="hidden xs:inline">NORMAL</span>
               </span>
-              <span className="waybar-separator" />
-              <span className="flex items-center gap-1">
+              <span className="waybar-separator hidden sm:block" />
+              <span className="hidden sm:flex items-center gap-1">
                 <GitBranchIcon className="h-3 w-3" />
                 main
               </span>

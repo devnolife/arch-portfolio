@@ -158,10 +158,10 @@ export default async function ResumePage() {
 
         <ResumeAnimations>
           {/* ═══ TOP ROW ═══ */}
-          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12 lg:grid-cols-12">
 
             {/* ── Left: Experience (git log) ── */}
-            <div className="lg:col-span-8">
+            <div className="md:col-span-7 lg:col-span-8">
               <WindowFrame title="git log --oneline --graph" icon={<GitCommit className="w-4 h-4" />}>
                 <div className="space-y-0">
                   {experience.map((entry, i) => (
@@ -216,7 +216,7 @@ export default async function ResumePage() {
             </div>
 
             {/* ── Right: Profile Stats + Quick Info ── */}
-            <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-4">
+            <div className="flex flex-col gap-3 sm:gap-4 md:col-span-5 lg:col-span-4">
               {/* Profile Stats */}
               <WindowFrame title="whoami" icon={<Terminal className="w-4 h-4" />}>
                 <div className="space-y-3">
@@ -247,19 +247,19 @@ export default async function ResumePage() {
                       <p className="font-mono text-lg font-bold text-highlight tabular-nums">
                         {profile?.public_repos ?? '80+'}
                       </p>
-                      <p className="font-mono text-[9px] text-muted uppercase">Repos</p>
+                      <p className="font-mono text-[10px] sm:text-xs text-muted uppercase">Repos</p>
                     </div>
                     <div className="text-center">
                       <p className="font-mono text-lg font-bold text-iris tabular-nums">
                         {profile?.followers ?? '70'}
                       </p>
-                      <p className="font-mono text-[9px] text-muted uppercase">Followers</p>
+                      <p className="font-mono text-[10px] sm:text-xs text-muted uppercase">Followers</p>
                     </div>
                     <div className="text-center">
                       <p className="font-mono text-lg font-bold text-gold tabular-nums">
                         {profile?.following ?? '30'}
                       </p>
-                      <p className="font-mono text-[9px] text-muted uppercase">Following</p>
+                      <p className="font-mono text-[10px] sm:text-xs text-muted uppercase">Following</p>
                     </div>
                   </div>
                 </div>
@@ -302,10 +302,10 @@ export default async function ResumePage() {
           </div>
 
           {/* ═══ BOTTOM ROW ═══ */}
-          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-12 lg:grid-cols-12">
 
             {/* ── Education ── */}
-            <div className="lg:col-span-5">
+            <div className="md:col-span-5 lg:col-span-5">
               <WindowFrame title="pacman -Qi education" icon={<Package className="w-4 h-4" />}>
                 {education.map((edu) => (
                   <div
@@ -322,7 +322,7 @@ export default async function ResumePage() {
                       ['Install Date', edu.installDate],
                     ] as const).map(([label, value]) => (
                       <div key={label} className="flex flex-col sm:flex-row sm:gap-2">
-                        <span className="text-foam w-28 sm:w-32 shrink-0 font-semibold">
+                        <span className="text-foam w-20 sm:w-28 lg:w-32 shrink-0 font-semibold">
                           {label}
                         </span>
                         <span className="text-subtext break-words">
@@ -337,9 +337,9 @@ export default async function ResumePage() {
             </div>
 
             {/* ── Skills ── */}
-            <div className="lg:col-span-7">
+            <div className="md:col-span-7 lg:col-span-7">
               <WindowFrame title="neofetch --skills" icon={<Cpu className="w-4 h-4" />}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
                   {/* Frontend */}
                   <div>
                     <h3 className="font-mono text-xs text-foam mb-3 flex items-center gap-2">
