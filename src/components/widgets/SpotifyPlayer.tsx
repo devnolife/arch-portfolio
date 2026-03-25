@@ -29,9 +29,16 @@ export function SpotifyPlayer({ className }: { className?: string }) {
   const [lastPlayed, setLastPlayed] = useState<TrackData | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const [configError, setConfigError] = useState(false);
+
   const fetchNowPlaying = useCallback(async () => {
     try {
       const res = await fetch('/api/spotify?type=now-playing');
+      if (res.status === 503) {
+        setConfigError(true);
+        setLoading(false);
+        return;
+      }
       if (!res.ok) return;
       const data: TrackData & { isPlaying?: boolean } = await res.json();
 
@@ -87,8 +94,21 @@ export function SpotifyPlayer({ className }: { className?: string }) {
       )}
 
       <div className="relative z-10 p-3 sm:p-4">
+        {/* Spotify not configured */}
+        {configError && (
+          <div className="flex items-center justify-center gap-3 py-2 sm:py-3">
+            <Music size={18} className="text-pine/50" />
+            <div className="text-center">
+              <p className="text-xs sm:text-sm font-mono text-subtext">♫ Offline Mode</p>
+              <p className="text-[10px] sm:text-xs font-mono text-muted mt-0.5">
+                Currently vibing to Lo-Fi beats 🎧
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Loading */}
-        {loading && (
+        {loading && !configError && (
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-overlay/50 shrink-0" />
             <div className="flex-1 space-y-2">

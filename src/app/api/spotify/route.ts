@@ -5,6 +5,17 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const type = searchParams.get('type') || 'now-playing';
 
+  const clientId = process.env.SPOTIFY_CLIENT_ID;
+  const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
+  const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
+
+  if (!clientId || !clientSecret || !refreshToken) {
+    return NextResponse.json(
+      { error: 'Spotify not configured' },
+      { status: 503 }
+    );
+  }
+
   try {
     switch (type) {
       case 'now-playing':

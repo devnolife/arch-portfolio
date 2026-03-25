@@ -7,6 +7,7 @@ import {
   Send,
   Loader2,
   CheckCircle2,
+  AlertCircle,
   User,
   Mail,
   MessageSquare,
@@ -19,7 +20,7 @@ import {
 import { WindowFrame, Button } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
-type FormStatus = 'idle' | 'sending' | 'sent';
+type FormStatus = 'idle' | 'sending' | 'sent' | 'error';
 
 const stagger = {
   hidden: {},
@@ -50,11 +51,20 @@ export default function ContactPage() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setStatus('sending');
-    await new Promise((r) => setTimeout(r, 1800));
-    setStatus('sent');
-    setName('');
-    setEmail('');
-    setMessage('');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error('Failed');
+      setStatus('sent');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setStatus('error');
+    }
   }
 
   return (
@@ -232,6 +242,25 @@ export default function ContactPage() {
                         <div className="font-semibold">Transmission Successful</div>
                         <div className="text-xs text-pine/70 mt-0.5">Message delivered. You&apos;ll hear back within 24h.</div>
                       </div>
+                    </motion.div>
+                  ) : status === 'error' ? (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="flex items-center gap-3 rounded-lg border border-love/30 bg-love/10 p-4 font-mono text-sm text-love"
+                    >
+                      <AlertCircle className="w-5 h-5 shrink-0" />
+                      <div>
+                        <div className="font-semibold">Transmission Failed</div>
+                        <div className="text-xs text-love/70 mt-0.5">Something went wrong. Please try again.</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setStatus('idle')}
+                        className="ml-auto text-xs underline hover:text-love/80"
+                      >
+                        Retry
+                      </button>
                     </motion.div>
                   ) : (
                     <Button

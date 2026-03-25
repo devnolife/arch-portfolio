@@ -21,8 +21,26 @@ export const metadata: Metadata = {
     template: '%s | devnolife',
   },
   description:
-    'An Arch Linux–inspired developer portfolio built with Next.js and the Caelestia design system.',
-  icons: { icon: '/favicon.ico' },
+    'An Arch Linux–inspired developer portfolio built with Next.js. Full-stack developer, Dosen at Universitas Muhammadiyah Makassar.',
+  metadataBase: new URL('https://devnolife.site'),
+  icons: { icon: '/icon.svg' },
+  openGraph: {
+    title: 'devnolife — Arch Portfolio',
+    description: 'Full-stack developer & Dosen. Arch Linux–inspired portfolio powered by Next.js.',
+    url: 'https://devnolife.site',
+    siteName: 'devnolife',
+    locale: 'id_ID',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'devnolife — Arch Portfolio',
+    description: 'Full-stack developer & Dosen. Arch Linux–inspired portfolio.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

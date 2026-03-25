@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { getUserProfile } from '@/lib/github';
 import { WindowFrame } from '@/components/ui';
 
@@ -135,22 +136,30 @@ export default async function AboutPage() {
 
                 {/* Buttons */}
                 <div className="mt-5 flex gap-2">
-                  <button className={cn(
-                    'flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-medium',
-                    'bg-highlight text-background hover:bg-highlight/90',
-                    'transition-all duration-200 active:scale-95',
-                    'shadow-lg shadow-highlight/20',
-                  )}>
+                  <Link
+                    href="/contact"
+                    className={cn(
+                      'flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-medium text-center',
+                      'bg-highlight text-background hover:bg-highlight/90',
+                      'transition-all duration-200 active:scale-95',
+                      'shadow-lg shadow-highlight/20',
+                    )}
+                  >
                     ⚡ Summon
-                  </button>
-                  <button className={cn(
-                    'flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-medium',
-                    'bg-transparent text-subtext border border-border',
-                    'hover:bg-overlay/50 hover:text-text',
-                    'transition-all duration-200 active:scale-95',
-                  )}>
+                  </Link>
+                  <a
+                    href="https://github.com/devnolife"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      'flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-medium text-center',
+                      'bg-transparent text-subtext border border-border',
+                      'hover:bg-overlay/50 hover:text-text',
+                      'transition-all duration-200 active:scale-95',
+                    )}
+                  >
                     💬 Whisper
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>
