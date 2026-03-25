@@ -179,8 +179,8 @@ export default function ProjectsPage() {
                       key={i}
                       className="flex items-center gap-2 px-2 py-1.5"
                     >
-                      <div className="w-4 h-4 rounded bg-overlay/40 animate-pulse" />
-                      <div className="h-3 rounded bg-overlay/40 animate-pulse flex-1" />
+                      <div className="w-4 h-4 rounded bg-overlay/40" />
+                      <div className="h-3 rounded bg-overlay/40 flex-1" />
                     </div>
                   ))
                 : filtered.map((repo, idx) => (
@@ -638,7 +638,7 @@ function MetaRow({
 /* ─── SkeletonCard ─── */
 function SkeletonCard() {
   return (
-    <div className="rounded-xl border border-border overflow-hidden bg-surface/30 animate-pulse">
+    <div className="rounded-xl border border-border overflow-hidden bg-surface/30">
       <div className="h-0.5 w-full bg-overlay/40" />
       <div className="p-4 space-y-3">
         <div className="flex items-center gap-3">

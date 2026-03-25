@@ -43,14 +43,14 @@ const TEXT_COLORS = [
 function SkeletonBar({ width }: { width: string }) {
   return (
     <div className="flex items-center gap-2 sm:gap-3">
-      <div className="w-16 sm:w-20 h-3 rounded bg-overlay/60 animate-pulse" />
+      <div className="w-16 sm:w-20 h-3 rounded bg-overlay/60" />
       <div className="flex-1 h-4 sm:h-5 rounded-sm bg-overlay/40 overflow-hidden">
         <div
-          className="h-full rounded-sm bg-overlay/60 animate-pulse"
+          className="h-full rounded-sm bg-overlay/60"
           style={{ width }}
         />
       </div>
-      <div className="w-10 sm:w-12 h-3 rounded bg-overlay/60 animate-pulse" />
+      <div className="w-10 sm:w-12 h-3 rounded bg-overlay/60" />
     </div>
   );
 }
@@ -104,8 +104,8 @@ export function CodingStats({ className }: { className?: string }) {
       {loading && (
         <div className="space-y-3 sm:space-y-4">
           <div>
-            <div className="h-3 w-12 rounded bg-overlay/50 animate-pulse mb-1" />
-            <div className="h-8 sm:h-10 w-28 rounded bg-overlay/50 animate-pulse" />
+            <div className="h-3 w-12 rounded bg-overlay/50 mb-1" />
+            <div className="h-8 sm:h-10 w-28 rounded bg-overlay/50" />
           </div>
           <div className="space-y-2.5">
             <SkeletonBar width="85%" />
@@ -114,7 +114,7 @@ export function CodingStats({ className }: { className?: string }) {
             <SkeletonBar width="28%" />
             <SkeletonBar width="15%" />
           </div>
-          <div className="h-4 w-40 rounded bg-overlay/50 animate-pulse" />
+          <div className="h-4 w-40 rounded bg-overlay/50" />
         </div>
       )}
 

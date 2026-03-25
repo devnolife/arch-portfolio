@@ -90,10 +90,10 @@ export function SpotifyPlayer({ className }: { className?: string }) {
         {/* Loading */}
         {loading && (
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-overlay/50 animate-pulse shrink-0" />
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-overlay/50 shrink-0" />
             <div className="flex-1 space-y-2">
-              <div className="h-3.5 w-3/4 rounded bg-overlay/50 animate-pulse" />
-              <div className="h-3 w-1/2 rounded bg-overlay/40 animate-pulse" />
+              <div className="h-3.5 w-3/4 rounded bg-overlay/50" />
+              <div className="h-3 w-1/2 rounded bg-overlay/40" />
             </div>
           </div>
         )}

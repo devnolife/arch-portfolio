@@ -52,7 +52,7 @@ function SkeletonGrid() {
       {Array.from({ length: 7 * 20 }).map((_, i) => (
         <div
           key={i}
-          className="w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 rounded-[2px] bg-overlay/40 animate-pulse"
+          className="w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 rounded-[2px] bg-overlay/40"
         />
       ))}
     </div>
@@ -122,9 +122,9 @@ export function GitHubActivity({ className }: { className?: string }) {
         <div className="space-y-4">
           <SkeletonGrid />
           <div className="flex gap-4">
-            <div className="h-5 w-28 rounded bg-overlay/50 animate-pulse" />
-            <div className="h-4 w-16 rounded bg-overlay/50 animate-pulse" />
-            <div className="h-4 w-16 rounded bg-overlay/50 animate-pulse" />
+            <div className="h-5 w-28 rounded bg-overlay/50" />
+            <div className="h-4 w-16 rounded bg-overlay/50" />
+            <div className="h-4 w-16 rounded bg-overlay/50" />
           </div>
         </div>
       )}
