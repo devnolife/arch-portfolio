@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${jetbrainsMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="min-h-full">
+      <body className="min-h-full" suppressHydrationWarning>
         <Shell>{children}</Shell>
       </body>
     </html>
