@@ -8,7 +8,7 @@ import {
   Wifi, Volume2, Battery, Cpu, MemoryStick, Clock,
   Power, Settings, Moon, Sun, Bluetooth, Lock, LogOut,
   Menu, X, Monitor,
-  Sparkles,
+  Sparkles, GitBranch as GitBranchIcon,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -168,7 +168,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="relative flex h-screen w-screen flex-col overflow-hidden bg-background">
+    <div className="dot-grid relative flex h-screen w-screen flex-col overflow-hidden bg-background">
 
       {/* ════════════════ TOP PANEL (WAYBAR) ════════════════ */}
       <header className="relative z-40 px-3 pt-3 sm:px-4 sm:pt-4 md:px-6 md:pt-4">
@@ -396,6 +396,51 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      {/* ════════════════ BOTTOM STATUS BAR ════════════════ */}
+      <footer className="relative z-40 px-3 pb-2 sm:px-4 sm:pb-3 md:px-6 md:pb-3">
+        <div className="mx-auto max-w-7xl">
+          <div className={cn(
+            'flex h-7 items-center justify-between rounded-lg border border-border/50 px-3',
+            'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
+            'font-mono text-[10px] text-muted'
+          )}>
+            {/* Left: mode + branch */}
+            <div className="flex items-center gap-2">
+              <span className="flex items-center gap-1">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-pine" />
+                NORMAL
+              </span>
+              <span className="waybar-separator" />
+              <span className="flex items-center gap-1">
+                <GitBranchIcon className="h-3 w-3" />
+                main
+              </span>
+            </div>
+
+            {/* Center: built with */}
+            <div className="hidden sm:flex items-center gap-1.5">
+              <span className="text-subtext">Next.js 16</span>
+              <span className="waybar-separator" />
+              <span className="text-subtext">TypeScript</span>
+              <span className="waybar-separator" />
+              <span className="text-subtext">Tailwind v4</span>
+            </div>
+
+            {/* Right: page + position */}
+            <div className="flex items-center gap-2">
+              <span className="text-subtext">
+                {(() => {
+                  const p = NAV_ITEMS.find((i) => i.href === pathname);
+                  return p ? `~/${p.label}` : '~/';
+                })()}
+              </span>
+              <span className="waybar-separator" />
+              <span className="tabular-nums">{clockTime}</span>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

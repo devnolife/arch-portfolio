@@ -6,9 +6,17 @@ import {
   Cpu,
   Terminal,
   ChevronRight,
+  Briefcase,
+  GraduationCap,
+  Code2,
+  Globe,
+  Users,
+  BookOpen,
 } from 'lucide-react';
 import { WindowFrame, Badge } from '@/components/ui';
 import { cn } from '@/lib/utils';
+import { getUserProfile } from '@/lib/github';
+import { ResumeAnimations } from './ResumeAnimations';
 
 export const metadata: Metadata = {
   title: 'Resume',
@@ -20,64 +28,50 @@ export const metadata: Metadata = {
 const experience = [
   {
     hash: 'a3f7c2d',
-    role: 'Senior Frontend Developer',
-    company: 'TechCorp',
-    period: '2023 – Present',
+    role: 'Dosen (Lecturer)',
+    company: 'Universitas Muhammadiyah Makassar',
+    period: '2022 – Present',
     description:
-      'Leading the frontend architecture migration to Next.js App Router. Designing component libraries and establishing design-system tokens for the organisation.',
-    tags: ['Next.js', 'TypeScript', 'Design Systems'],
+      'Mengajar mata kuliah Pemrograman Web, Mobile Development, dan Basis Data. Membimbing mahasiswa dalam proyek akhir dan penelitian. Aktif mengembangkan sistem informasi kampus.',
+    tags: ['Teaching', 'Research', 'Full-Stack'],
   },
   {
     hash: 'e91b4f8',
-    role: 'Full Stack Developer',
-    company: 'StartupXYZ',
-    period: '2021 – 2023',
+    role: 'Full-Stack Developer',
+    company: 'Freelance & Open Source',
+    period: '2020 – Present',
     description:
-      'Built real-time dashboards and REST/GraphQL APIs serving 50k+ daily users. Introduced CI/CD pipelines that cut deploy time by 60 %.',
-    tags: ['React', 'Node.js', 'PostgreSQL'],
+      'Membangun aplikasi web dan mobile untuk berbagai klien. Kontributor aktif di GitHub dengan 80+ repository. Fokus pada React/Next.js, Node.js, dan PostgreSQL.',
+    tags: ['React', 'Next.js', 'Node.js', 'PostgreSQL'],
   },
   {
     hash: '5d0ca16',
-    role: 'Junior Developer',
-    company: 'WebAgency',
-    period: '2019 – 2021',
+    role: 'Software Developer',
+    company: 'Projects & Startups',
+    period: '2018 – 2022',
     description:
-      'Developed responsive marketing sites and e-commerce storefronts for agency clients. Collaborated closely with designers to ship pixel-perfect UIs.',
-    tags: ['JavaScript', 'CSS', 'WordPress'],
+      'Mengembangkan berbagai aplikasi termasuk sistem akademik, e-commerce, dan dashboard analytics. Berpengalaman dengan REST/GraphQL API dan microservices architecture.',
+    tags: ['TypeScript', 'GraphQL', 'Docker', 'CI/CD'],
   },
 ];
 
 const education = [
   {
-    name: 'Computer Science',
-    version: 'Bachelor of Science (B.Sc.)',
-    description: 'Focus on software engineering, algorithms & data structures',
-    installDate: '2015 – 2019',
-    url: 'https://university.edu',
+    name: 'Teknik Informatika',
+    version: 'S1 (Sarjana Komputer)',
+    description: 'Fokus pada software engineering, web development, dan database systems',
+    installDate: '2014 – 2018',
+    url: 'https://unismuh.ac.id',
     architecture: 'x86_64',
-    packager: 'University of Technology',
-  },
-  {
-    name: 'Web Development',
-    version: 'Professional Certificate',
-    description: 'Full-stack web development intensive programme',
-    installDate: '2019',
-    url: 'https://bootcamp.dev',
-    architecture: 'x86_64',
-    packager: 'Code Academy',
+    packager: 'Universitas Muhammadiyah Makassar',
   },
 ];
 
 const certifications = [
   {
-    unit: 'aws-solutions-architect.service',
+    unit: 'google-analytics.service',
     state: 'active' as const,
-    description: 'AWS Solutions Architect Associate',
-  },
-  {
-    unit: 'google-cloud-dev.service',
-    state: 'active' as const,
-    description: 'Google Cloud Professional Developer',
+    description: 'Google Analytics Certification',
   },
   {
     unit: 'meta-frontend.service',
@@ -85,9 +79,14 @@ const certifications = [
     description: 'Meta Frontend Developer Certificate',
   },
   {
-    unit: 'oracle-java-se.service',
-    state: 'expired' as const,
-    description: 'Oracle Certified Java SE Programmer',
+    unit: 'aws-cloud-practitioner.service',
+    state: 'active' as const,
+    description: 'AWS Cloud Practitioner',
+  },
+  {
+    unit: 'oracle-mysql.service',
+    state: 'active' as const,
+    description: 'Oracle MySQL Database Administration',
   },
 ];
 
@@ -96,30 +95,36 @@ const skills = {
     { name: 'React / Next.js', pct: 95 },
     { name: 'TypeScript', pct: 90 },
     { name: 'Tailwind CSS', pct: 92 },
-    { name: 'HTML / CSS', pct: 95 },
+    { name: 'React Native', pct: 78 },
   ],
   backend: [
-    { name: 'Node.js', pct: 85 },
-    { name: 'PostgreSQL', pct: 78 },
-    { name: 'REST / GraphQL', pct: 82 },
+    { name: 'Node.js', pct: 88 },
+    { name: 'PostgreSQL', pct: 82 },
+    { name: 'REST / GraphQL', pct: 85 },
     { name: 'Docker', pct: 70 },
+  ],
+  other: [
+    { name: 'Git / GitHub', pct: 92 },
+    { name: 'Linux / Shell', pct: 85 },
+    { name: 'PHP / Laravel', pct: 75 },
+    { name: 'Python', pct: 68 },
   ],
 };
 
 /* ─── helpers ─── */
 
-function SkillBar({ name, pct }: { name: string; pct: number }) {
-  const filled = Math.round(pct / 5);
-  const empty = 20 - filled;
+function SkillBar({ name, pct, color }: { name: string; pct: number; color: string }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 font-mono text-xs sm:text-sm">
-      <span className="w-36 shrink-0 text-subtext">{name}</span>
-      <div className="flex items-center gap-2 min-w-0">
-        <span className="text-iris whitespace-nowrap">
-          {'█'.repeat(filled)}
-          <span className="text-overlay">{'░'.repeat(empty)}</span>
-        </span>
-        <span className="text-subtext shrink-0">{pct}%</span>
+    <div className="space-y-1">
+      <div className="flex items-center justify-between font-mono text-[10px] sm:text-xs">
+        <span className="text-subtext">{name}</span>
+        <span className="text-muted tabular-nums">{pct}%</span>
+      </div>
+      <div className="h-1.5 sm:h-2 w-full rounded-full bg-overlay/40 overflow-hidden">
+        <div
+          className={cn('h-full rounded-full transition-all duration-1000 ease-out', color)}
+          style={{ width: `${pct}%` }}
+        />
       </div>
     </div>
   );
@@ -144,171 +149,257 @@ function SectionHeader({
 
 /* ─── page ─── */
 
-export default function ResumePage() {
+export default async function ResumePage() {
+  const profile = await getUserProfile();
+
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-6 sm:space-y-8 p-3 sm:p-5 lg:p-8">
-      <WindowFrame title="devnolife@arch: ~/resume" icon={<Terminal className="w-4 h-4" />}>
-        <div className="space-y-10 sm:space-y-12">
+    <div className="dot-grid h-full overflow-y-auto p-3 sm:p-4 md:p-6">
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 sm:gap-4">
 
-          {/* ── Experience ── */}
-          <section>
-            <SectionHeader
-              icon={<GitCommit className="w-4 h-4" />}
-              command="git log --oneline --graph"
-            />
+        <ResumeAnimations>
+          {/* ═══ TOP ROW ═══ */}
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
 
-            <div className="space-y-0">
-              {experience.map((entry, i) => (
-                <div key={entry.hash} className="relative flex gap-3 sm:gap-4">
-                  {/* Vertical connector */}
-                  <div className="flex flex-col items-center">
-                    <GitCommit className="w-4 h-4 sm:w-5 sm:h-5 text-iris shrink-0 mt-0.5" />
-                    {i < experience.length - 1 && (
-                      <div className="w-px flex-1 bg-overlay" />
+            {/* ── Left: Experience (git log) ── */}
+            <div className="lg:col-span-8">
+              <WindowFrame title="git log --oneline --graph" icon={<GitCommit className="w-4 h-4" />}>
+                <div className="space-y-0">
+                  {experience.map((entry, i) => (
+                    <div key={entry.hash} className="group relative flex gap-3 sm:gap-4">
+                      {/* Vertical connector */}
+                      <div className="flex flex-col items-center">
+                        <div className={cn(
+                          'w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full border-2 shrink-0 mt-1 transition-colors',
+                          i === 0
+                            ? 'bg-pine border-pine/50'
+                            : 'bg-overlay border-iris/50 group-hover:bg-iris/50',
+                        )} />
+                        {i < experience.length - 1 && (
+                          <div className="w-px flex-1 bg-overlay/60" />
+                        )}
+                      </div>
+
+                      {/* Content */}
+                      <div className={cn(
+                        'pb-6 sm:pb-8 min-w-0 rounded-lg p-2 -ml-1 transition-colors',
+                        'hover:bg-overlay/20',
+                        i === experience.length - 1 && 'pb-2',
+                      )}>
+                        <div className="flex items-start gap-2 flex-wrap">
+                          <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-iris/15 text-iris shrink-0">
+                            {entry.hash}
+                          </span>
+                          <span className="font-mono text-[10px] sm:text-xs text-muted">
+                            {entry.period}
+                          </span>
+                        </div>
+                        <p className="font-mono text-xs sm:text-sm mt-1.5">
+                          <span className="text-text font-semibold">{entry.role}</span>
+                          <span className="text-subtext"> @ </span>
+                          <span className="text-foam">{entry.company}</span>
+                        </p>
+                        <p className="text-subtext text-xs sm:text-sm mt-1.5 leading-relaxed">
+                          {entry.description}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {entry.tags.map((tag) => (
+                            <Badge key={tag} variant="iris">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </WindowFrame>
+            </div>
+
+            {/* ── Right: Profile Stats + Quick Info ── */}
+            <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-4">
+              {/* Profile Stats */}
+              <WindowFrame title="whoami" icon={<Terminal className="w-4 h-4" />}>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    {profile?.avatar_url && (
+                      <img
+                        src={profile.avatar_url}
+                        alt={profile.name || 'devnolife'}
+                        className="w-12 h-12 rounded-xl border border-border"
+                      />
                     )}
+                    <div className="min-w-0">
+                      <p className="font-mono text-sm font-bold text-text truncate">
+                        {profile?.name || 'Andi Agung Dwi Arya'}
+                      </p>
+                      <p className="font-mono text-[10px] text-foam truncate">
+                        @{profile?.login || 'devnolife'}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Content */}
-                  <div className={cn('pb-6 sm:pb-8 min-w-0', i === experience.length - 1 && 'pb-0')}>
-                    <p className="font-mono text-xs sm:text-sm leading-relaxed">
-                      <span className="text-iris">{entry.hash}</span>
-                      <span className="text-muted mx-1.5">—</span>
-                      <span className="text-text font-semibold">{entry.role}</span>
-                      <span className="text-subtext"> @ {entry.company}</span>
-                    </p>
-                    <p className="font-mono text-[10px] sm:text-xs text-muted mt-0.5">
-                      {entry.period}
-                    </p>
-                    <p className="text-subtext text-xs sm:text-sm mt-2 leading-relaxed">
-                      {entry.description}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mt-2">
-                      {entry.tags.map((tag) => (
-                        <Badge key={tag} variant="iris">
-                          {tag}
-                        </Badge>
+                  {profile?.bio && (
+                    <p className="font-mono text-xs text-subtext leading-relaxed">{profile.bio}</p>
+                  )}
+
+                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border">
+                    <div className="text-center">
+                      <p className="font-mono text-lg font-bold text-highlight tabular-nums">
+                        {profile?.public_repos ?? '80+'}
+                      </p>
+                      <p className="font-mono text-[9px] text-muted uppercase">Repos</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="font-mono text-lg font-bold text-iris tabular-nums">
+                        {profile?.followers ?? '70'}
+                      </p>
+                      <p className="font-mono text-[9px] text-muted uppercase">Followers</p>
+                    </div>
+                    <div className="text-center">
+                      <p className="font-mono text-lg font-bold text-gold tabular-nums">
+                        {profile?.following ?? '30'}
+                      </p>
+                      <p className="font-mono text-[9px] text-muted uppercase">Following</p>
+                    </div>
+                  </div>
+                </div>
+              </WindowFrame>
+
+              {/* Quick Info */}
+              <WindowFrame title="cat ~/.profile" icon={<BookOpen className="w-4 h-4" />}>
+                <div className="space-y-2 font-mono text-xs">
+                  <InfoRow icon={<Briefcase className="w-3.5 h-3.5 text-foam" />} label="Role" value="Dosen & Developer" />
+                  <InfoRow icon={<GraduationCap className="w-3.5 h-3.5 text-iris" />} label="Edu" value="S.Kom" />
+                  <InfoRow icon={<Globe className="w-3.5 h-3.5 text-gold" />} label="Loc" value={profile?.location || 'Makassar, Indonesia'} />
+                  <InfoRow icon={<Code2 className="w-3.5 h-3.5 text-pine" />} label="Stack" value="React, Next.js, Node" />
+                  <InfoRow icon={<Users className="w-3.5 h-3.5 text-rose" />} label="Org" value="Unismuh Makassar" />
+                </div>
+              </WindowFrame>
+
+              {/* Certifications */}
+              <WindowFrame title="systemctl list-units --type=cert" icon={<Shield className="w-4 h-4" />}>
+                <div className="space-y-2">
+                  {certifications.map((cert) => (
+                    <div
+                      key={cert.unit}
+                      className="flex items-start gap-2 font-mono text-[10px] sm:text-xs"
+                    >
+                      <span className={cn(
+                        'mt-0.5 shrink-0',
+                        cert.state === 'active' ? 'text-pine' : 'text-love',
+                      )}>
+                        ●
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-text truncate">{cert.description}</p>
+                        <p className="text-muted truncate">{cert.unit}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </WindowFrame>
+            </div>
+          </div>
+
+          {/* ═══ BOTTOM ROW ═══ */}
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
+
+            {/* ── Education ── */}
+            <div className="lg:col-span-5">
+              <WindowFrame title="pacman -Qi education" icon={<Package className="w-4 h-4" />}>
+                {education.map((edu) => (
+                  <div
+                    key={edu.name}
+                    className="font-mono text-xs sm:text-sm space-y-1.5"
+                  >
+                    {([
+                      ['Name', edu.name],
+                      ['Version', edu.version],
+                      ['Description', edu.description],
+                      ['Architecture', edu.architecture],
+                      ['URL', edu.url],
+                      ['Packager', edu.packager],
+                      ['Install Date', edu.installDate],
+                    ] as const).map(([label, value]) => (
+                      <div key={label} className="flex flex-col sm:flex-row sm:gap-2">
+                        <span className="text-foam w-28 sm:w-32 shrink-0 font-semibold">
+                          {label}
+                        </span>
+                        <span className="text-subtext break-words">
+                          <ChevronRight className="inline w-3 h-3 text-muted mr-1 hidden sm:inline" />
+                          {value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </WindowFrame>
+            </div>
+
+            {/* ── Skills ── */}
+            <div className="lg:col-span-7">
+              <WindowFrame title="neofetch --skills" icon={<Cpu className="w-4 h-4" />}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                  {/* Frontend */}
+                  <div>
+                    <h3 className="font-mono text-xs text-foam mb-3 flex items-center gap-2">
+                      <Terminal className="w-3.5 h-3.5" /> Frontend
+                    </h3>
+                    <div className="space-y-2.5">
+                      {skills.frontend.map((s) => (
+                        <SkillBar key={s.name} {...s} color="bg-foam" />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Backend */}
+                  <div>
+                    <h3 className="font-mono text-xs text-iris mb-3 flex items-center gap-2">
+                      <Terminal className="w-3.5 h-3.5" /> Backend
+                    </h3>
+                    <div className="space-y-2.5">
+                      {skills.backend.map((s) => (
+                        <SkillBar key={s.name} {...s} color="bg-iris" />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Other */}
+                  <div>
+                    <h3 className="font-mono text-xs text-gold mb-3 flex items-center gap-2">
+                      <Terminal className="w-3.5 h-3.5" /> Other
+                    </h3>
+                    <div className="space-y-2.5">
+                      {skills.other.map((s) => (
+                        <SkillBar key={s.name} {...s} color="bg-gold" />
                       ))}
                     </div>
                   </div>
                 </div>
-              ))}
+              </WindowFrame>
             </div>
-          </section>
+          </div>
+        </ResumeAnimations>
+      </div>
+    </div>
+  );
+}
 
-          {/* ── Education ── */}
-          <section>
-            <SectionHeader
-              icon={<Package className="w-4 h-4" />}
-              command="pacman -Qi education"
-            />
-
-            <div className="space-y-6">
-              {education.map((edu) => (
-                <div
-                  key={edu.name}
-                  className="rounded-xl border border-border bg-surface/30 p-3 sm:p-4 font-mono text-xs sm:text-sm space-y-1"
-                >
-                  {([
-                    ['Name', edu.name],
-                    ['Version', edu.version],
-                    ['Description', edu.description],
-                    ['Architecture', edu.architecture],
-                    ['URL', edu.url],
-                    ['Packager', edu.packager],
-                    ['Install Date', edu.installDate],
-                  ] as const).map(([label, value]) => (
-                    <div key={label} className="flex flex-col sm:flex-row sm:gap-2">
-                      <span className="text-foam w-28 sm:w-36 shrink-0 font-semibold">
-                        {label}
-                      </span>
-                      <span className="text-subtext break-words">
-                        <ChevronRight className="inline w-3 h-3 text-muted mr-1 hidden sm:inline" />
-                        {value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* ── Certifications ── */}
-          <section>
-            <SectionHeader
-              icon={<Shield className="w-4 h-4" />}
-              command="systemctl list-units --type=cert"
-            />
-
-            {/* Table */}
-            <div className="overflow-x-auto -mx-3 px-3 sm:mx-0 sm:px-0">
-              <table className="w-full font-mono text-[10px] sm:text-xs md:text-sm border-collapse">
-                <thead>
-                  <tr className="text-left text-muted border-b border-border">
-                    <th className="pb-2 pr-3 sm:pr-4">UNIT</th>
-                    <th className="pb-2 pr-3 sm:pr-4">STATE</th>
-                    <th className="pb-2">DESCRIPTION</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {certifications.map((cert) => (
-                    <tr
-                      key={cert.unit}
-                      className="border-b border-border/50 last:border-0"
-                    >
-                      <td className="py-2 pr-3 sm:pr-4 text-text whitespace-nowrap">
-                        {cert.unit}
-                      </td>
-                      <td
-                        className={cn(
-                          'py-2 pr-3 sm:pr-4 font-semibold whitespace-nowrap',
-                          cert.state === 'active' ? 'text-pine' : 'text-love',
-                        )}
-                      >
-                        ● {cert.state}
-                      </td>
-                      <td className="py-2 text-subtext">{cert.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* ── Skills ── */}
-          <section>
-            <SectionHeader
-              icon={<Cpu className="w-4 h-4" />}
-              command="neofetch --skills"
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-              {/* Frontend */}
-              <div>
-                <h3 className="font-mono text-xs sm:text-sm text-foam mb-3 flex items-center gap-2">
-                  <Terminal className="w-3.5 h-3.5" /> Frontend
-                </h3>
-                <div className="space-y-2">
-                  {skills.frontend.map((s) => (
-                    <SkillBar key={s.name} {...s} />
-                  ))}
-                </div>
-              </div>
-
-              {/* Backend */}
-              <div>
-                <h3 className="font-mono text-xs sm:text-sm text-foam mb-3 flex items-center gap-2">
-                  <Terminal className="w-3.5 h-3.5" /> Backend
-                </h3>
-                <div className="space-y-2">
-                  {skills.backend.map((s) => (
-                    <SkillBar key={s.name} {...s} />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      </WindowFrame>
+/* ─── InfoRow ─── */
+function InfoRow({
+  icon,
+  label,
+  value,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+}) {
+  return (
+    <div className="flex items-center gap-2">
+      {icon}
+      <span className="text-muted w-10 shrink-0">{label}</span>
+      <span className="text-text truncate">{value}</span>
     </div>
   );
 }

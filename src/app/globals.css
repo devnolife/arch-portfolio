@@ -137,3 +137,76 @@ body {
 .animate-blink {
   animation: blink 1s step-end infinite;
 }
+
+/* ---------- Background dot grid ---------- */
+.dot-grid::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--muted) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Typing cursor ---------- */
+@keyframes typing-cursor {
+  0%, 100% { border-color: var(--highlight); }
+  50% { border-color: transparent; }
+}
+
+.typing-cursor {
+  border-right: 2px solid var(--highlight);
+  animation: typing-cursor 0.8s step-end infinite;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .animate-blink,
+  .typing-cursor {
+    animation: none;
+  }
+  .animate-pulse-slow {
+    animation: none;
+  }
+}
+
+/* ---------- Slow pulse for glow effects ---------- */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* ---------- Gradient mesh background ---------- */
+@keyframes mesh-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.gradient-mesh {
+  position: relative;
+}
+.gradient-mesh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 30%, rgba(137, 180, 250, 0.06), transparent),
+    radial-gradient(ellipse 500px 350px at 80% 70%, rgba(166, 227, 161, 0.05), transparent),
+    radial-gradient(ellipse 400px 300px at 50% 50%, rgba(203, 166, 247, 0.04), transparent);
+  animation: mesh-drift 20s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-mesh::before {
+    animation: none;
+  }
+}

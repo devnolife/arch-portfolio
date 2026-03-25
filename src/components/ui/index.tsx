@@ -20,14 +20,16 @@ export function WindowFrame({ title, icon, children, className }: WindowFramePro
       className={cn(
         'rounded-xl border border-border overflow-hidden',
         'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
-        'transition-all duration-300',
+        'transition-all duration-200',
+        'hover:border-highlight/20 hover:shadow-[0_0_24px_rgba(137,180,250,0.06)]',
         className,
       )}
     >
       {/* Title bar */}
-      <div className="flex items-center justify-between px-3 py-1.5 sm:px-4 sm:py-2 border-b border-border bg-surface/40">
+      <div className="relative flex items-center justify-between px-3 py-1.5 sm:px-4 sm:py-2 border-b border-border bg-surface/40">
         {/* Icon + title (left) */}
         <div className="flex items-center gap-1.5 text-subtext">
+          <span className="h-2 w-2 rounded-full bg-pine/70 shrink-0" />
           {icon && <span className="text-sm sm:text-base">{icon}</span>}
           <span className="text-xs sm:text-sm font-mono truncate">{title}</span>
         </div>
@@ -38,6 +40,9 @@ export function WindowFrame({ title, icon, children, className }: WindowFramePro
           <span className="flex items-center justify-center w-6 h-6 rounded-md text-muted hover:bg-overlay/40 hover:text-subtext active:bg-overlay/60 transition-colors text-xs cursor-default select-none" aria-label="Maximize">□</span>
           <span className="flex items-center justify-center w-6 h-6 rounded-md text-muted hover:bg-love/20 hover:text-love active:bg-love/30 transition-colors text-xs cursor-default select-none" aria-label="Close">✕</span>
         </div>
+
+        {/* Accent line */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-highlight/20 to-transparent" />
       </div>
 
       {/* Content */}

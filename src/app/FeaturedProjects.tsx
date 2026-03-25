@@ -21,33 +21,41 @@ export function FeaturedProjects({ projects }: { projects: Repo[] }) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(
-            'group flex flex-col gap-1 rounded-xl p-2.5 transition-all duration-200',
-            'hover:bg-overlay/30',
+            'group flex items-stretch gap-0 rounded-lg overflow-hidden transition-all duration-200',
+            'hover:bg-overlay/30 hover:translate-x-0.5',
           )}
         >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-sm font-semibold text-highlight group-hover:text-foam transition-colors">
-              {repo.name}
-            </span>
-            <span className="flex items-center gap-1 text-xs text-gold">
-              <Star className="h-3 w-3" />
-              {repo.stargazerCount}
-            </span>
-          </div>
-          {repo.description && (
-            <p className="text-xs text-subtext line-clamp-1">{repo.description}</p>
-          )}
-          {repo.primaryLanguage && (
-            <div className="flex items-center gap-1.5">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: repo.primaryLanguage.color }}
-              />
-              <span className="text-[10px] font-mono text-muted">
-                {repo.primaryLanguage.name}
+          {/* Language accent bar */}
+          <div
+            className="w-1 shrink-0 rounded-l-lg transition-all duration-200 group-hover:w-1.5"
+            style={{ backgroundColor: repo.primaryLanguage?.color ?? 'var(--muted)' }}
+          />
+
+          <div className="flex flex-col gap-1 p-2.5 min-w-0">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-sm font-semibold text-highlight group-hover:text-foam transition-colors truncate">
+                {repo.name}
+              </span>
+              <span className="flex items-center gap-1 text-xs text-gold shrink-0 ml-2">
+                <Star className="h-3 w-3" />
+                {repo.stargazerCount}
               </span>
             </div>
-          )}
+            {repo.description && (
+              <p className="text-xs text-subtext line-clamp-2">{repo.description}</p>
+            )}
+            {repo.primaryLanguage && (
+              <div className="flex items-center gap-1.5">
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: repo.primaryLanguage.color }}
+                />
+                <span className="text-[10px] font-mono text-muted">
+                  {repo.primaryLanguage.name}
+                </span>
+              </div>
+            )}
+          </div>
         </a>
       ))}
     </div>

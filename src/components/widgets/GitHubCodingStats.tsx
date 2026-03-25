@@ -25,6 +25,13 @@ interface ContributionsData {
       contributionCount: number;
     }[];
   }[];
+  allTimeCommits: number;
+  codingTime: {
+    totalHours: number;
+    avgPerDay: number;
+    avgPerWeek: number;
+    avgPerYear: number;
+  };
 }
 
 const BAR_COLORS = [
@@ -143,19 +150,31 @@ export function GitHubCodingStats({ className }: { className?: string }) {
       {/* Data */}
       {!loading && !error && (
         <div className="space-y-4 sm:space-y-5">
-          {/* This week's commits */}
-          <div>
-            <p className="text-[10px] sm:text-xs text-subtext font-mono uppercase tracking-wider mb-1">
-              This Week
-            </p>
-            <div className="flex items-baseline gap-2">
-              <p className="text-2xl sm:text-3xl md:text-4xl font-mono font-bold text-highlight tracking-tight">
-                {thisWeekCommits}
+          {/* This week's commits + coding time */}
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] sm:text-xs text-subtext font-mono uppercase tracking-wider mb-1">
+                This Week
               </p>
-              <span className="text-xs sm:text-sm font-mono text-subtext flex items-center gap-1">
-                <GitCommit size={12} /> commits
-              </span>
+              <div className="flex items-baseline gap-2">
+                <p className="text-2xl sm:text-3xl md:text-4xl font-mono font-bold text-highlight tracking-tight">
+                  {thisWeekCommits}
+                </p>
+                <span className="text-xs sm:text-sm font-mono text-subtext flex items-center gap-1">
+                  <GitCommit size={12} /> commits
+                </span>
+              </div>
             </div>
+            {contributions?.codingTime && (
+              <div className="text-right">
+                <p className="text-[10px] sm:text-xs text-subtext font-mono uppercase tracking-wider mb-1">
+                  Est. Coding
+                </p>
+                <p className="text-lg sm:text-xl font-mono font-bold text-pine tabular-nums">
+                  ~{contributions.codingTime.avgPerWeek}h<span className="text-subtext font-normal text-xs">/wk</span>
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Language breakdown — htop-style bars */}
@@ -195,6 +214,11 @@ export function GitHubCodingStats({ className }: { className?: string }) {
 
           {/* Footer stats */}
           <div className="pt-2 border-t border-border flex flex-wrap gap-x-4 gap-y-1">
+            {contributions?.codingTime?.totalHours != null && (
+              <p className="text-[10px] sm:text-xs font-mono text-subtext">
+                <span className="text-text font-medium">~{contributions.codingTime.totalHours.toLocaleString()}h</span> total coding
+              </p>
+            )}
             {stats?.totalRepos != null && (
               <p className="text-[10px] sm:text-xs font-mono text-subtext">
                 <span className="text-text font-medium">{stats.totalRepos}</span> repos
