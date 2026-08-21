@@ -176,7 +176,7 @@ export default function ContactPage() {
                       placeholder="your_name"
                       disabled={status !== 'idle'}
                       className={cn(
-                        'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3 min-h-[2.75rem]',
+                        'w-full rounded-lg border border-border bg-surface/80 px-3 py-2.5 sm:px-4 sm:py-3 min-h-[2.75rem]',
                         'font-mono text-sm text-text placeholder:text-muted',
                         'outline-none focus:ring-2 focus:ring-iris/40 transition-all',
                         'disabled:opacity-50',
@@ -199,7 +199,7 @@ export default function ContactPage() {
                       placeholder="you@domain.tld"
                       disabled={status !== 'idle'}
                       className={cn(
-                        'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3 min-h-[2.75rem]',
+                        'w-full rounded-lg border border-border bg-surface/80 px-3 py-2.5 sm:px-4 sm:py-3 min-h-[2.75rem]',
                         'font-mono text-sm text-text placeholder:text-muted',
                         'outline-none focus:ring-2 focus:ring-iris/40 transition-all',
                         'disabled:opacity-50',
@@ -222,7 +222,7 @@ export default function ContactPage() {
                       placeholder="Write your message here..."
                       disabled={status !== 'idle'}
                       className={cn(
-                        'w-full rounded-lg border border-border bg-surface/50 px-3 py-2.5 sm:px-4 sm:py-3',
+                        'w-full rounded-lg border border-border bg-surface/80 px-3 py-2.5 sm:px-4 sm:py-3',
                         'font-mono text-sm text-text placeholder:text-muted',
                         'outline-none focus:ring-2 focus:ring-iris/40 transition-all resize-y min-h-[120px] sm:min-h-[160px]',
                         'disabled:opacity-50',
@@ -287,7 +287,7 @@ export default function ContactPage() {
                 <div
                   className={cn(
                     'flex items-center justify-between flex-wrap gap-y-1',
-                    'rounded-lg border border-border bg-surface/30 px-3 py-1.5 sm:px-4 sm:py-2',
+                    'rounded-lg border border-border bg-surface/60 px-3 py-1.5 sm:px-4 sm:py-2',
                     'font-mono text-[10px] sm:text-xs text-muted',
                   )}
                 >

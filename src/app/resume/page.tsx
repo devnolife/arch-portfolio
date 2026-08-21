@@ -182,7 +182,7 @@ export default async function ResumePage() {
                       {/* Content */}
                       <div className={cn(
                         'pb-6 sm:pb-8 min-w-0 rounded-lg p-2 -ml-1 transition-colors',
-                        'hover:bg-overlay/20',
+                        'hover:bg-overlay/40',
                         i === experience.length - 1 && 'pb-2',
                       )}>
                         <div className="flex items-start gap-2 flex-wrap">

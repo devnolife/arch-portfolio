@@ -7,11 +7,11 @@
 /* ---------- Light: Catppuccin Latte ---------- */
 :root {
   --background: #eff1f5;
-  --surface: #e6e9ef;
-  --overlay: #bcc0cc;
-  --muted: #acb0be;
+  --surface: #dce0e8;
+  --overlay: #9ca0b0;
+  --muted: #8c8fa1;
   --text: #4c4f69;
-  --subtext: #6c6f85;
+  --subtext: #5c5f77;
   --love: #d20f39;
   --gold: #df8e1d;
   --rose: #ea76cb;
@@ -19,9 +19,12 @@
   --foam: #04a5e5;
   --iris: #8839ef;
   --highlight: #1e66f5;
-  --border: rgba(0, 0, 0, 0.1);
+  --border: rgba(0, 0, 0, 0.15);
 
-  /* Glass — disabled by default, fokus fungsional dulu */
+  --code-bg: #ccd0da;
+  --code-surface: #bcc0cc;
+
+  /* Glass — disabled by default */
   --window-opacity: 1;
   --window-blur: 0px;
   --terminal-opacity: 1;
@@ -44,6 +47,9 @@
   --highlight: #89b4fa;
   --border: rgba(255, 255, 255, 0.1);
 
+  --code-bg: #11111b;
+  --code-surface: #181825;
+
   --window-opacity: 1;
   --window-blur: 0px;
   --terminal-opacity: 1;
@@ -65,6 +71,8 @@
   --color-iris: var(--iris);
   --color-highlight: var(--highlight);
   --color-border: var(--border);
+  --color-code-bg: var(--code-bg);
+  --color-code-surface: var(--code-surface);
   --font-sans: 'Space Grotesk', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
@@ -99,34 +107,13 @@ body {
   }
 }
 
-/* ---------- Scrollbar ---------- */
+/* ---------- Scrollbar — hidden but scrollable ---------- */
 * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--muted) transparent;
+  scrollbar-width: none;
 }
 
 *::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: var(--muted);
-  border-radius: 9999px;
-}
-
-/* Hide scrollbar on mobile — saves space, touch scroll is native */
-@media (max-width: 640px) {
-  * {
-    scrollbar-width: none;
-  }
-  *::-webkit-scrollbar {
-    display: none;
-  }
+  display: none;
 }
 
 /* ---------- CRT Scanlines ---------- */

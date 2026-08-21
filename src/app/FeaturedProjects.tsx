@@ -1,7 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { getProjectImage } from '@/lib/project-images';
 
 interface Repo {
   name: string;
@@ -22,7 +24,7 @@ export function FeaturedProjects({ projects }: { projects: Repo[] }) {
           rel="noopener noreferrer"
           className={cn(
             'group flex items-stretch gap-0 rounded-lg overflow-hidden transition-all duration-200',
-            'hover:bg-overlay/30 hover:translate-x-0.5',
+            'hover:bg-overlay/40 hover:translate-x-0.5',
           )}
         >
           {/* Language accent bar */}
@@ -31,7 +33,19 @@ export function FeaturedProjects({ projects }: { projects: Repo[] }) {
             style={{ backgroundColor: repo.primaryLanguage?.color ?? 'var(--muted)' }}
           />
 
-          <div className="flex flex-col gap-1 p-2.5 min-w-0">
+          {/* Project thumbnail */}
+          <div className="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 overflow-hidden bg-surface/80">
+            <Image
+              src={getProjectImage(repo.name)}
+              alt={repo.name}
+              fill
+              className="object-cover transition-transform duration-300 group-hover:scale-110"
+              sizes="80px"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-surface/60" />
+          </div>
+
+          <div className="flex flex-col gap-1 p-2.5 min-w-0 flex-1">
             <div className="flex items-center justify-between">
               <span className="font-mono text-sm font-semibold text-highlight group-hover:text-foam transition-colors truncate">
                 {repo.name}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#181825"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="400" fill="url(#bg)"/>
+  <!-- Dots pattern -->
+  <g opacity="0.15">
+    <circle cx="100" cy="80" r="3" fill="#a6e3a1"/>
+    <circle cx="150" cy="120" r="2" fill="#f9e2af"/>
+    <circle cx="200" cy="60" r="4" fill="#89b4fa"/>
+    <circle cx="300" cy="100" r="3" fill="#cba6f7"/>
+    <circle cx="400" cy="70" r="2" fill="#f38ba8"/>
+    <circle cx="500" cy="110" r="4" fill="#94e2d5"/>
+    <circle cx="600" cy="80" r="3" fill="#f5c2e7"/>
+    <circle cx="700" cy="100" r="2" fill="#89b4fa"/>
+  </g>
+  <!-- Desktop mockup -->
+  <rect x="140" y="60" width="520" height="280" rx="10" fill="#11111b" stroke="#313244" stroke-width="1"/>
+  <!-- Taskbar -->
+  <rect x="140" y="60" width="520" height="28" rx="10" fill="#181825"/>
+  <rect x="140" y="78" width="520" height="10" fill="#181825"/>
+  <!-- Tiling windows -->
+  <rect x="155" y="100" width="240" height="220" rx="6" fill="#1e1e2e" stroke="#313244" stroke-width="0.5"/>
+  <rect x="405" y="100" width="240" height="106" rx="6" fill="#1e1e2e" stroke="#313244" stroke-width="0.5"/>
+  <rect x="405" y="214" width="240" height="106" rx="6" fill="#1e1e2e" stroke="#313244" stroke-width="0.5"/>
+  <!-- Terminal text in left window -->
+  <text x="170" y="125" font-family="monospace" font-size="9" fill="#a6e3a1">❯ neofetch</text>
+  <rect x="170" y="135" width="80" height="5" rx="2" fill="#89b4fa" opacity="0.5"/>
+  <rect x="170" y="145" width="120" height="5" rx="2" fill="#cba6f7" opacity="0.4"/>
+  <rect x="170" y="155" width="100" height="5" rx="2" fill="#f9e2af" opacity="0.4"/>
+  <rect x="170" y="165" width="140" height="5" rx="2" fill="#a6e3a1" opacity="0.4"/>
+  <rect x="170" y="175" width="90" height="5" rx="2" fill="#94e2d5" opacity="0.4"/>
+  <rect x="170" y="185" width="110" height="5" rx="2" fill="#f38ba8" opacity="0.4"/>
+  <!-- Color blocks -->
+  <rect x="170" y="210" width="16" height="16" rx="3" fill="#f38ba8"/>
+  <rect x="192" y="210" width="16" height="16" rx="3" fill="#fab387"/>
+  <rect x="214" y="210" width="16" height="16" rx="3" fill="#f9e2af"/>
+  <rect x="236" y="210" width="16" height="16" rx="3" fill="#a6e3a1"/>
+  <rect x="258" y="210" width="16" height="16" rx="3" fill="#89b4fa"/>
+  <rect x="280" y="210" width="16" height="16" rx="3" fill="#cba6f7"/>
+  <!-- Labels -->
+  <text x="400" y="370" font-family="monospace" font-size="13" fill="#a6e3a1" text-anchor="middle" font-weight="bold">dotfiles</text>
+  <text x="400" y="390" font-family="monospace" font-size="11" fill="#6c7086" text-anchor="middle">Hyprland • Caelestia • Rice Configs</text>
+</svg>

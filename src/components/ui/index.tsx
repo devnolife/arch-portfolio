@@ -21,6 +21,7 @@ export function WindowFrame({ title, icon, children, className }: WindowFramePro
         'rounded-xl border border-border overflow-hidden',
         'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
         'transition-all duration-200',
+        'shadow-sm hover:shadow-md',
         'hover:border-highlight/20 hover:shadow-[0_0_24px_rgba(137,180,250,0.06)]',
         className,
       )}

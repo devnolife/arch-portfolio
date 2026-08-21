@@ -8,7 +8,7 @@ import {
   Wifi, Volume2, Battery, Cpu, MemoryStick, Clock,
   Power, Settings, Moon, Sun, Bluetooth, Lock, LogOut,
   Menu, X, Monitor,
-  Sparkles, GitBranch as GitBranchIcon,
+  Sparkles,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -139,7 +139,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
   if (shutdownActive) {
     return (
-      <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-black">
+      <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -171,13 +171,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <div className="dot-grid relative flex h-screen w-screen flex-col overflow-hidden bg-background">
 
       {/* ════════════════ TOP PANEL (WAYBAR) ════════════════ */}
-      <header className="relative z-40 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4 md:px-6 md:pt-4">
+      <header className="relative z-50 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4 md:px-6 md:pt-4">
         <div className="mx-auto max-w-7xl relative">
         <div
           className={cn(
             'flex h-10 items-center justify-between rounded-xl border border-border px-2 sm:h-11 sm:px-3',
             'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
-            'shadow-lg shadow-black/10 transition-all duration-300'
+            'shadow-md transition-all duration-300'
           )}
         >
           {/* ── Left: Workspace indicators ── */}
@@ -282,9 +282,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
               className={cn(
-                'absolute right-0 top-full mt-2 w-[calc(100vw-1.5rem)] sm:w-72 rounded-xl border border-border p-4',
-                'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
-                'shadow-xl shadow-black/20'
+                'absolute right-0 top-full z-[100] mt-2 w-[calc(100vw-1.5rem)] sm:w-72 rounded-xl border-2 border-border p-4',
+                'bg-surface backdrop-blur-xl',
+                'shadow-2xl ring-1 ring-black/5 dark:ring-white/5'
               )}
             >
               {/* Quick toggles grid */}
@@ -346,9 +346,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
               className={cn(
-                'absolute left-0 right-0 top-full mt-2 rounded-xl border border-border p-2 md:hidden',
-                'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
-                'shadow-xl shadow-black/20',
+                'absolute left-0 right-0 top-full z-[100] mt-2 rounded-xl border-2 border-border p-2 md:hidden',
+                'bg-surface backdrop-blur-xl',
+                'shadow-2xl ring-1 ring-black/5 dark:ring-white/5',
                 'max-h-[calc(100vh-6rem)] overflow-y-auto'
               )}
             >
@@ -383,7 +383,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* ════════════════ MAIN CONTENT ════════════════ */}
-      <main className="relative z-10 flex-1 overflow-y-auto overflow-x-hidden">
+      <main className="relative flex-1 overflow-y-auto overflow-x-hidden pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <AnimatePresence mode="wait">
           <motion.div
             key={pathname}
@@ -397,51 +397,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </motion.div>
         </AnimatePresence>
       </main>
-
-      {/* ════════════════ BOTTOM STATUS BAR ════════════════ */}
-      <footer className="relative z-40 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-3 md:px-6 md:pb-3">
-        <div className="mx-auto max-w-7xl">
-          <div className={cn(
-            'flex h-7 items-center justify-between rounded-lg border border-border/50 px-2 sm:px-3',
-            'bg-surface/[var(--window-opacity)] backdrop-blur-[var(--window-blur)]',
-            'font-mono text-[10px] text-muted'
-          )}>
-            {/* Left: mode + branch */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="flex items-center gap-1">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-pine" />
-                <span className="hidden xs:inline">NORMAL</span>
-              </span>
-              <span className="waybar-separator hidden sm:block" />
-              <span className="hidden sm:flex items-center gap-1">
-                <GitBranchIcon className="h-3 w-3" />
-                main
-              </span>
-            </div>
-
-            {/* Center: built with */}
-            <div className="hidden sm:flex items-center gap-1.5">
-              <span className="text-subtext">Next.js 16</span>
-              <span className="waybar-separator" />
-              <span className="text-subtext">TypeScript</span>
-              <span className="waybar-separator" />
-              <span className="text-subtext">Tailwind v4</span>
-            </div>
-
-            {/* Right: page + position */}
-            <div className="flex items-center gap-2">
-              <span className="text-subtext">
-                {(() => {
-                  const p = NAV_ITEMS.find((i) => i.href === pathname);
-                  return p ? `~/${p.label}` : '~/';
-                })()}
-              </span>
-              <span className="waybar-separator" />
-              <span className="tabular-nums">{clockTime}</span>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

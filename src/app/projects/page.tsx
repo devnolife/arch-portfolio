@@ -19,8 +19,10 @@ import {
   Code2,
   Activity,
 } from 'lucide-react';
+import Image from 'next/image';
 import { WindowFrame, Badge, Button } from '@/components/ui';
 import { cn } from '@/lib/utils';
+import { getProjectImage } from '@/lib/project-images';
 import type { GitHubRepo } from '@/types';
 
 /* ─── Language color map ─── */
@@ -166,7 +168,7 @@ export default function ProjectsPage() {
                 onClick={() => selectProject(null)}
                 className={cn(
                   'flex items-center gap-2 w-full px-2 py-1.5 rounded-lg text-left',
-                  'font-mono text-xs text-muted hover:text-text hover:bg-overlay/30 transition-colors cursor-pointer',
+                  'font-mono text-xs text-muted hover:text-text hover:bg-overlay/50 transition-colors cursor-pointer',
                 )}
               >
                 <span className="text-gold">..</span>
@@ -192,7 +194,7 @@ export default function ProjectsPage() {
                         'font-mono text-xs transition-all duration-150 truncate cursor-pointer',
                         selectedRepo?.id === repo.id
                           ? 'bg-highlight/20 text-highlight'
-                          : 'text-subtext hover:text-text hover:bg-overlay/30 hover:translate-x-0.5',
+                          : 'text-subtext hover:text-text hover:bg-overlay/50 hover:translate-x-0.5',
                       )}
                     >
                       <Folder
@@ -294,7 +296,7 @@ export default function ProjectsPage() {
                     'px-2.5 py-1.5 sm:py-1 rounded-lg font-mono text-[10px] sm:text-xs transition-all duration-150 cursor-pointer whitespace-nowrap min-h-[2rem]',
                     !langFilter
                       ? 'bg-highlight/20 text-highlight'
-                      : 'bg-overlay/30 text-muted hover:text-subtext hover:bg-overlay/50',
+                      : 'bg-overlay/50 text-muted hover:text-subtext hover:bg-overlay/50',
                   )}
                 >
                   All
@@ -307,7 +309,7 @@ export default function ProjectsPage() {
                       'flex items-center gap-1.5 px-2.5 py-1.5 sm:py-1 rounded-lg font-mono text-[10px] sm:text-xs transition-all duration-150 cursor-pointer whitespace-nowrap min-h-[2rem]',
                       langFilter === lang
                         ? 'bg-highlight/20 text-highlight'
-                        : 'bg-overlay/30 text-muted hover:text-subtext hover:bg-overlay/50',
+                        : 'bg-overlay/50 text-muted hover:text-subtext hover:bg-overlay/50',
                     )}
                   >
                     <span
@@ -424,7 +426,7 @@ function ProjectCard({
       onClick={onClick}
       className={cn(
         'group text-left w-full rounded-xl border border-border overflow-hidden',
-        'bg-surface/30 hover:bg-surface/60',
+        'bg-surface/50 hover:bg-surface/80',
         'hover:border-highlight/30 hover:shadow-[0_0_24px_rgba(137,180,250,0.06)]',
         'hover:scale-[1.01] active:scale-[0.99]',
         'transition-all duration-200 cursor-pointer',
@@ -435,6 +437,18 @@ function ProjectCard({
         className="h-0.5 w-full transition-all duration-300 group-hover:h-1"
         style={{ backgroundColor: langColor }}
       />
+
+      {/* Project image preview */}
+      <div className="relative w-full aspect-[2/1] overflow-hidden bg-surface/50">
+        <Image
+          src={getProjectImage(repo.name)}
+          alt={repo.name}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-surface/80 via-transparent to-transparent" />
+      </div>
 
       <div className="p-4">
         {/* Header */}
@@ -506,6 +520,19 @@ function DetailView({
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 lg:gap-6">
         {/* ── Left: info ── */}
         <div className="xl:col-span-2 space-y-4">
+          {/* Hero image */}
+          <div className="relative w-full aspect-[2/1] rounded-xl overflow-hidden border border-border bg-surface/80">
+            <Image
+              src={getProjectImage(repo.name)}
+              alt={repo.name}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1280px) 100vw, 66vw"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-surface/60 via-transparent to-transparent" />
+          </div>
+
           <div>
             <h2 className="font-mono text-lg sm:text-xl font-bold text-text flex items-center gap-2">
               <FolderOpen className="w-5 h-5 text-gold" />
@@ -551,7 +578,7 @@ function DetailView({
         </div>
 
         {/* ── Right: metadata card ── */}
-        <div className="rounded-xl border border-border bg-surface/30 overflow-hidden">
+        <div className="rounded-xl border border-border bg-surface/80 overflow-hidden">
           {/* Top accent */}
           {langColor && <div className="h-1 w-full" style={{ backgroundColor: langColor }} />}
 
@@ -638,7 +665,7 @@ function MetaRow({
 /* ─── SkeletonCard ─── */
 function SkeletonCard() {
   return (
-    <div className="rounded-xl border border-border overflow-hidden bg-surface/30">
+    <div className="rounded-xl border border-border overflow-hidden bg-surface/80">
       <div className="h-0.5 w-full bg-overlay/40" />
       <div className="p-4 space-y-3">
         <div className="flex items-center gap-3">
@@ -646,13 +673,13 @@ function SkeletonCard() {
           <div className="h-4 rounded bg-overlay/40 w-2/3" />
         </div>
         <div className="space-y-1.5">
-          <div className="h-3 rounded bg-overlay/30 w-full" />
-          <div className="h-3 rounded bg-overlay/30 w-4/5" />
+          <div className="h-3 rounded bg-overlay/50 w-full" />
+          <div className="h-3 rounded bg-overlay/50 w-4/5" />
         </div>
         <div className="flex gap-3">
-          <div className="h-3 rounded bg-overlay/20 w-16" />
-          <div className="h-3 rounded bg-overlay/20 w-10" />
-          <div className="h-3 rounded bg-overlay/20 w-14" />
+          <div className="h-3 rounded bg-overlay/40 w-16" />
+          <div className="h-3 rounded bg-overlay/40 w-10" />
+          <div className="h-3 rounded bg-overlay/40 w-14" />
         </div>
       </div>
     </div>

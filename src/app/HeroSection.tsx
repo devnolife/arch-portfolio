@@ -119,15 +119,15 @@ export function HeroSection({ profile }: HeroProps) {
       </div>
 
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6 p-4 sm:p-6">
-        {/* Avatar with glow ring */}
+        {/* Avatar */}
         <div className="relative shrink-0">
-          <div className="absolute -inset-0.5 sm:-inset-1 rounded-full bg-gradient-to-tr from-iris via-highlight to-pine opacity-40 blur-md animate-pulse-slow" />
+          <div className="absolute -inset-0.5 sm:-inset-1 rounded-full bg-gradient-to-tr from-iris via-highlight to-pine opacity-15 blur-sm" />
           <Image
             src={avatarUrl}
             alt={name}
             width={64}
             height={64}
-            className="relative rounded-full border-2 border-border ring-2 ring-highlight/20 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20"
+            className="relative rounded-full border-2 border-border ring-2 ring-highlight/10 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20"
           />
           <div className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-pine border-2 border-base" />
         </div>
