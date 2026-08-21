@@ -127,7 +127,7 @@ export const Projects: React.FC = () => {
   });
 
   return (
-    <div className="h-full flex gap-4">
+    <div className="h-full flex gap-3 md:gap-4">
        {/* Sidebar (NerdTree style) */}
        <WindowFrame className="hidden md:flex w-64 shrink-0 bg-surface/40 flex-col" title="NERD_TREE" icon={<HardDrive size={14} />}>
           <div className="p-2 flex flex-col gap-1 font-mono text-sm">
@@ -159,34 +159,34 @@ export const Projects: React.FC = () => {
        </WindowFrame>
 
        {/* Main Content Area */}
-       <WindowFrame className="flex-1 bg-background/50" title={selectedProject ? `~/projects/${selectedProject.name}` : "~/projects"} icon={<TerminalSquareIcon size={14} />}>
+       <WindowFrame className="flex-1 bg-background/50" title={selectedProject ? `~/projects/${selectedProject.name}` : "~/projects"} icon={<TerminalSquare size={14} />}>
           {/* Top Navigation Bar */}
-          <div className="px-4 py-3 border-b border-border bg-surface/30 flex items-center justify-between gap-4 sticky top-0 backdrop-blur-md z-10 min-h-[57px]">
-             <div className="flex items-center gap-2 font-mono text-sm overflow-hidden whitespace-nowrap">
-                <span className="text-highlight font-bold">devnolife@arch</span>
+          <div className="px-3 sm:px-4 py-2 sm:py-3 border-b border-border bg-surface/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 sticky top-0 backdrop-blur-md z-10">
+             <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-xs sm:text-sm overflow-hidden whitespace-nowrap min-w-0">
+                <span className="text-highlight font-bold shrink-0">devnolife@arch</span>
                 <span className="text-subtext">:</span>
-                <span className="text-text font-bold cursor-pointer hover:underline" onClick={() => setSelectedProject(null)}>~/projects</span>
+                <span className="text-text font-bold cursor-pointer hover:underline shrink-0" onClick={() => setSelectedProject(null)}>~/projects</span>
                 {selectedProject && (
                     <>
                         <span className="text-subtext">/</span>
-                        <span className="text-gold font-bold">{selectedProject.name}</span>
+                        <span className="text-gold font-bold truncate">{selectedProject.name}</span>
                     </>
                 )}
                 <span className="text-subtext">$</span>
-                <span className="animate-pulse w-2 h-4 bg-text inline-block align-middle ml-1"></span>
+                <span className="animate-pulse w-1.5 sm:w-2 h-3.5 sm:h-4 bg-text inline-block align-middle ml-1 shrink-0"></span>
              </div>
              
              {!selectedProject && (
-                <div className="flex items-center gap-3">
+                <div className="flex items-center w-full sm:w-auto">
                     {/* Search Input */}
-                    <div className="relative group">
+                    <div className="relative group w-full sm:w-auto">
                         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-subtext group-focus-within:text-highlight transition-colors" size={14} />
                         <input
                             type="text"
                             placeholder="grep projects..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="bg-surface/50 border border-border rounded-md pl-8 pr-3 py-1.5 text-xs font-mono text-text focus:outline-none focus:border-highlight/50 focus:bg-surface/80 transition-all w-32 focus:w-48 sm:w-48 sm:focus:w-64 placeholder:text-muted/50"
+                            className="bg-surface/50 border border-border rounded-md pl-8 pr-3 py-1.5 text-xs font-mono text-text focus:outline-none focus:border-highlight/50 focus:bg-surface/80 transition-all w-full sm:w-48 sm:focus:w-64 placeholder:text-muted/50"
                         />
                     </div>
                 </div>
@@ -194,65 +194,65 @@ export const Projects: React.FC = () => {
           </div>
 
           {/* Conditional Content: Grid OR Detail */}
-          <div className="p-6 overflow-y-auto h-[calc(100%-57px)]">
+          <div className="p-3 sm:p-6 overflow-y-auto flex-1">
              
              {selectedProject ? (
                 // DETAIL VIEW
                 <div className="animate-in fade-in slide-in-from-right-4 duration-300">
                     <button 
                         onClick={() => setSelectedProject(null)}
-                        className="mb-6 flex items-center gap-2 text-xs font-mono text-subtext hover:text-highlight transition-colors group"
+                        className="mb-4 sm:mb-6 flex items-center gap-2 text-xs font-mono text-subtext hover:text-highlight transition-colors group"
                     >
                         <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
                         cd ..
                     </button>
 
-                    <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6 xl:gap-8">
                         {/* Left: Main Info */}
-                        <div className="xl:col-span-2 space-y-6">
-                            <div className="space-y-4">
-                                <div className="flex items-start justify-between">
-                                    <h1 className="text-3xl font-bold text-text flex items-center gap-3">
-                                        {selectedProject.type === 'folder' ? <Folder size={28} className="text-iris" /> : <FileText size={28} className="text-muted" />}
-                                        {selectedProject.name}
+                        <div className="xl:col-span-2 space-y-4 sm:space-y-6">
+                            <div className="space-y-3 sm:space-y-4">
+                                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
+                                    <h1 className="text-xl sm:text-3xl font-bold text-text flex items-center gap-2 sm:gap-3">
+                                        {selectedProject.type === 'folder' ? <Folder size={22} className="text-iris shrink-0 sm:[&]:size-7" /> : <FileText size={22} className="text-muted shrink-0 sm:[&]:size-7" />}
+                                        <span className="truncate">{selectedProject.name}</span>
                                     </h1>
-                                    <div className="flex gap-2">
-                                        <Badge className="bg-highlight/10 text-highlight border-highlight/20 text-sm px-3 py-1">
+                                    <div className="flex flex-wrap gap-2 shrink-0">
+                                        <Badge className="bg-highlight/10 text-highlight border-highlight/20 text-xs sm:text-sm px-2 sm:px-3 py-0.5 sm:py-1">
                                             {selectedProject.version || 'v1.0.0'}
                                         </Badge>
                                         {selectedProject.status && (
-                                            <Badge className={`${getStatusColor(selectedProject.status)} text-sm px-3 py-1`}>
+                                            <Badge className={`${getStatusColor(selectedProject.status)} text-xs sm:text-sm px-2 sm:px-3 py-0.5 sm:py-1`}>
                                                 {selectedProject.status}
                                             </Badge>
                                         )}
                                     </div>
                                 </div>
-                                <p className="text-lg text-subtext leading-relaxed">
+                                <p className="text-sm sm:text-lg text-subtext leading-relaxed">
                                     {selectedProject.fullDescription || selectedProject.description}
                                 </p>
                             </div>
 
                             {/* Features "Readme" */}
                             <div className="bg-[#11111b] rounded-lg border border-border overflow-hidden">
-                                <div className="bg-surface/50 border-b border-border px-4 py-2 flex items-center gap-2">
+                                <div className="bg-surface/50 border-b border-border px-3 sm:px-4 py-2 flex items-center gap-2">
                                     <FileText size={14} className="text-subtext" />
                                     <span className="text-xs font-mono text-subtext font-bold uppercase">readme.md</span>
                                 </div>
-                                <div className="p-6 font-mono text-sm">
-                                    <h3 className="text-pine font-bold mb-4 text-base">## Key Features</h3>
-                                    <ul className="space-y-3">
+                                <div className="p-3 sm:p-6 font-mono text-xs sm:text-sm">
+                                    <h3 className="text-pine font-bold mb-3 sm:mb-4 text-sm sm:text-base">## Key Features</h3>
+                                    <ul className="space-y-2 sm:space-y-3">
                                         {selectedProject.features?.map((feature, i) => (
-                                            <li key={i} className="flex items-start gap-3 text-text/90">
-                                                <span className="text-iris mt-1">➜</span>
+                                            <li key={i} className="flex items-start gap-2 sm:gap-3 text-text/90">
+                                                <span className="text-iris mt-0.5 sm:mt-1 shrink-0">➜</span>
                                                 {feature}
                                             </li>
                                         )) || <span className="text-muted italic">No detailed features listed.</span>}
                                     </ul>
 
-                                    <h3 className="text-pine font-bold mt-8 mb-4 text-base">## Tech Stack</h3>
-                                    <div className="flex flex-wrap gap-2">
+                                    <h3 className="text-pine font-bold mt-6 sm:mt-8 mb-3 sm:mb-4 text-sm sm:text-base">## Tech Stack</h3>
+                                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                                         {selectedProject.tags?.map(tag => (
-                                            <span key={tag} className="bg-surface border border-border px-3 py-1 rounded text-xs text-subtext">
+                                            <span key={tag} className="bg-surface border border-border px-2 sm:px-3 py-0.5 sm:py-1 rounded text-[10px] sm:text-xs text-subtext">
                                                 {tag}
                                             </span>
                                         ))}
@@ -262,8 +262,8 @@ export const Projects: React.FC = () => {
                         </div>
 
                         {/* Right: Metadata Sidebar */}
-                        <div className="space-y-6">
-                            <div className="bg-surface/30 rounded-lg border border-border p-5 space-y-4">
+                        <div className="space-y-4 sm:space-y-6">
+                            <div className="bg-surface/30 rounded-lg border border-border p-3 sm:p-5 space-y-3 sm:space-y-4">
                                 <div className="flex items-center gap-2 text-sm font-bold text-text pb-2 border-b border-border/50">
                                     <Box size={16} className="text-gold" />
                                     Project Details
@@ -315,12 +315,12 @@ export const Projects: React.FC = () => {
                 </div>
              ) : (
                 // GRID VIEW
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 animate-in fade-in zoom-in-95 duration-300">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 animate-in fade-in zoom-in-95 duration-300">
                     {filteredProjects.map((p, i) => (
                     <div 
                         key={p.name} 
                         onClick={() => setSelectedProject(p)}
-                        className="group relative bg-surface/40 rounded-lg p-4 border border-border hover:border-highlight/50 hover:bg-surface/60 transition-all duration-300 cursor-pointer flex flex-col h-40 shadow-sm hover:shadow-lg hover:shadow-highlight/5 hover:-translate-y-1 active:scale-[0.98] active:translate-y-0"
+                        className="group relative bg-surface/40 rounded-lg p-3 sm:p-4 border border-border hover:border-highlight/50 hover:bg-surface/60 transition-all duration-300 cursor-pointer flex flex-col min-h-[140px] shadow-sm hover:shadow-lg hover:shadow-highlight/5 hover:-translate-y-1 active:scale-[0.98] active:translate-y-0"
                     >
                         <div className="flex justify-between items-start mb-2">
                             <div className="flex items-center gap-3">
@@ -332,7 +332,7 @@ export const Projects: React.FC = () => {
                             </div>
                             {/* Status Badge */}
                             {p.status && (
-                                <Badge className={`text-[10px] px-1.5 py-0.5 ${getStatusColor(p.status)}`}>{p.status}</Badge>
+                                <Badge className={`text-[10px] px-1.5 py-0.5 whitespace-nowrap shrink-0 max-w-[90px] truncate ${getStatusColor(p.status)}`}>{p.status}</Badge>
                             )}
                         </div>
                         
@@ -354,7 +354,7 @@ export const Projects: React.FC = () => {
                     ))}
                     
                     {filteredProjects.length === 0 && (
-                        <div className="col-span-full flex flex-col items-center justify-center h-40 text-subtext border-2 border-dashed border-border rounded-lg">
+                        <div className="col-span-full flex flex-col items-center justify-center min-h-[140px] text-subtext border-2 border-dashed border-border rounded-lg">
                             <Search size={24} className="mb-2 opacity-50" />
                             <p className="font-mono text-sm">grep: pattern not found</p>
                         </div>
@@ -362,7 +362,7 @@ export const Projects: React.FC = () => {
                     
                     {/* New Project Placeholder (only show if not searching or if searching matches 'new') */}
                     {!searchQuery && (
-                        <div className="border-2 border-dashed border-border rounded-lg p-4 flex flex-col items-center justify-center gap-2 text-subtext hover:text-highlight hover:border-highlight/50 hover:bg-white/5 transition-all cursor-pointer h-40 active:scale-[0.98] group">
+                        <div className="border-2 border-dashed border-border rounded-lg p-3 sm:p-4 flex flex-col items-center justify-center gap-2 text-subtext hover:text-highlight hover:border-highlight/50 hover:bg-white/5 transition-all cursor-pointer min-h-[140px] active:scale-[0.98] group">
                             <div className="size-10 rounded-full bg-surface border border-border flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                                 <span className="text-2xl">+</span>
                             </div>
@@ -374,7 +374,7 @@ export const Projects: React.FC = () => {
           </div>
           
           {/* Status Bar */}
-          <div className="bg-surface/50 border-t border-border px-4 py-1.5 flex justify-between text-[10px] font-mono text-muted">
+          <div className="bg-surface/50 border-t border-border px-3 sm:px-4 py-1 sm:py-1.5 flex justify-between text-[9px] sm:text-[10px] font-mono text-muted">
              <div className="flex gap-4">
                 <span>{selectedProject ? 'VISUAL' : 'NORMAL'}</span>
                 <span>{selectedProject ? selectedProject.version : 'master*'}</span>
@@ -387,8 +387,3 @@ export const Projects: React.FC = () => {
     </div>
   );
 };
-
-// Icon helper
-const TerminalSquareIcon = ({ size }: { size: number }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-);

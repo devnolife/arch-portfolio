@@ -3,7 +3,30 @@ export enum Page {
   ABOUT = 'about',
   PROJECTS = 'projects',
   CONTACT = 'contact',
-  EDITOR = 'editor'
+  RESUME = 'resume'
+}
+
+export interface ExperienceItem {
+  hash: string;
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+  tags: string[];
+}
+
+export interface EducationItem {
+  name: string;
+  institution: string;
+  year: string;
+  description: string;
+}
+
+export interface CertificationItem {
+  name: string;
+  issuer: string;
+  year: string;
+  status: 'active' | 'expired' | 'permanent';
 }
 
 export interface FileItem {
